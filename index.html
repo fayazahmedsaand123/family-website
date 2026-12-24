@@ -60,14 +60,14 @@
           <div>
             <p class="eyebrow">Our Memories</p>
             <h1>Photo Gallery</h1>
-            <p>Moments from our events, weddings, Eid celebrations and family trips. Choose a category, then select any photo to open the viewer.</p>
+            <p>Moments from our events, weddings, Eid celebrations and family trips. Select any photo to open the viewer.</p>
           </div>
           <button class="btn btn-primary upload-toggle" id="toggleUpload" type="button" aria-expanded="false" aria-controls="uploadPanel">Add Your Photo</button>
         </div>
       </div>
     </section>
 
-    <!-- Gallery: category filters, photo grid and photo count -->
+    <!-- Gallery: photo grid and photo count -->
     <section class="section" aria-label="Family photo gallery">
       <div class="container">
         <!-- Upload panel: visitors can add a photo saved only in this browser -->
@@ -80,22 +80,13 @@
               <label for="uploadFile">Choose a photo (JPG, PNG, WEBP or GIF, up to 8 MB)</label>
               <input id="uploadFile" name="uploadFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
             </div>
-            <div class="field">
-              <label for="uploadTitle">Photo title</label>
+            <div class="field field-full">
+              <label for="uploadTitle">Name</label>
               <input id="uploadTitle" name="uploadTitle" type="text" maxlength="60" placeholder="For example: Eid lunch at home" required>
             </div>
-            <div class="field">
-              <label for="uploadCategory">Category</label>
-              <select id="uploadCategory" name="uploadCategory">
-                <option value="Events">Events</option>
-                <option value="Weddings">Weddings</option>
-                <option value="Eid">Eid</option>
-                <option value="Trips">Trips</option>
-              </select>
-            </div>
             <div class="field field-full">
-              <label for="uploadCaption">Short caption</label>
-              <textarea id="uploadCaption" name="uploadCaption" maxlength="160" placeholder="Write a line about this memory" required></textarea>
+              <label for="uploadCaption">Description</label>
+              <textarea id="uploadCaption" name="uploadCaption" maxlength="160" placeholder="Write a description of this memory" required></textarea>
             </div>
             <div class="upload-preview" id="uploadPreview">
               <img id="uploadPreviewImage" src="assets/images/gallery-1.svg" alt="Photo preview">
@@ -110,21 +101,13 @@
           </form>
         </div>
 
-        <div class="filter-bar" id="galleryFilters" role="group" aria-label="Filter photos by category">
-          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos</button>
-          <button class="filter-btn" type="button" data-filter="Events" aria-pressed="false">Events</button>
-          <button class="filter-btn" type="button" data-filter="Weddings" aria-pressed="false">Weddings</button>
-          <button class="filter-btn" type="button" data-filter="Eid" aria-pressed="false">Eid</button>
-          <button class="filter-btn" type="button" data-filter="Trips" aria-pressed="false">Trips</button>
-        </div>
-
         <p class="results-count" id="galleryCount" aria-live="polite">Showing all photos</p>
 
         <div class="gallery-grid" id="galleryGrid"></div>
 
         <div class="empty-state" id="galleryEmpty" hidden>
-          <strong>No photos in this category</strong>
-          Try another category to see more family memories.
+          <strong>No photos yet</strong>
+          New family memories will appear here soon.
         </div>
 
         <noscript>
@@ -141,7 +124,7 @@
         <img class="lightbox-image" id="lightboxImage" src="assets/images/gallery-1.svg" alt="" width="600" height="450">
       </figure>
       <figcaption class="lightbox-caption">
-        <h3 id="lightboxTitle">Photo title</h3>
+        <h3 id="lightboxTitle">Photo name</h3>
         <p id="lightboxText">Photo description</p>
         <span class="lightbox-meta" id="lightboxCounter" aria-live="polite">1 of 12</span>
       </figcaption>

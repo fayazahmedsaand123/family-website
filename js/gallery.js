@@ -18,12 +18,10 @@
   var MAX_DIMENSION = 1000;
   var JPEG_QUALITY = 0.78;
   var ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-  var ALLOWED_CATEGORIES = ["Events", "Weddings", "Eid", "Trips"];
 
   var uploads = [];
   var allPhotos = [];
   var visiblePhotos = [];
-  var activeCategory = "all";
   var currentIndex = 0;
   var lastFocused = null;
 
@@ -68,7 +66,6 @@
           id: String(item.id || "local-" + Math.random().toString(36).slice(2)),
           title: String(item.title || "Untitled photo"),
           caption: String(item.caption || ""),
-          category: ALLOWED_CATEGORIES.indexOf(item.category) !== -1 ? item.category : "Events",
           image: item.image,
           createdAt: Number(item.createdAt) || Date.now(),
           local: true
@@ -108,7 +105,6 @@
           '<span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>' +
         "</button>" +
         '<div class="gallery-caption">' +
-          '<span class="gallery-category">' + escapeHtml(photo.category) + "</span>" +
           "<h3>" + escapeHtml(photo.title) + "</h3>" +
           "<p>" + escapeHtml(photo.caption) + "</p>" +
         "</div>" +
@@ -116,21 +112,19 @@
     );
   }
 
-  /* Filter the photos by the active category and draw the grid. */
+  /* Build the photo list and draw every photo in the grid. */
   function renderGallery() {
     var grid = document.getElementById("galleryGrid");
     if (!grid) {
       return;
     }
     buildPhotoList();
-    visiblePhotos = allPhotos.filter(function (photo) {
-      return activeCategory === "all" || photo.category === activeCategory;
-    });
+    visiblePhotos = allPhotos.slice();
     grid.innerHTML = visiblePhotos.map(buildPhotoCard).join("");
 
     var countEl = document.getElementById("galleryCount");
     if (countEl) {
-      countEl.textContent = "Showing " + visiblePhotos.length + " of " + allPhotos.length + " photos";
+      countEl.textContent = "Showing " + visiblePhotos.length + " photos";
     }
     var emptyEl = document.getElementById("galleryEmpty");
     if (emptyEl) {
@@ -398,7 +392,6 @@
     event.preventDefault();
     var fileInput = document.getElementById("uploadFile");
     var titleInput = document.getElementById("uploadTitle");
-    var categoryInput = document.getElementById("uploadCategory");
     var captionInput = document.getElementById("uploadCaption");
     if (!fileInput || !fileInput.files || !fileInput.files.length) {
       setUploadStatus("Please choose a photo first.", true);
@@ -415,23 +408,19 @@
     }
     var title = titleInput ? titleInput.value.trim() : "";
     var caption = captionInput ? captionInput.value.trim() : "";
-    var category = categoryInput ? categoryInput.value : "Events";
     if (!title) {
-      setUploadStatus("Please add a title for the photo.", true);
+      setUploadStatus("Please add a name for the photo.", true);
       if (titleInput) {
         titleInput.focus();
       }
       return;
     }
     if (!caption) {
-      setUploadStatus("Please add a short caption for the photo.", true);
+      setUploadStatus("Please add a description for the photo.", true);
       if (captionInput) {
         captionInput.focus();
       }
       return;
-    }
-    if (ALLOWED_CATEGORIES.indexOf(category) === -1) {
-      category = "Events";
     }
     if (uploads.length >= MAX_UPLOADS) {
       setUploadStatus("You can save up to " + MAX_UPLOADS + " photos in this browser. Remove one before adding another.", true);
@@ -449,7 +438,6 @@
         id: "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
         title: title.slice(0, 60),
         caption: caption.slice(0, 160),
-        category: category,
         image: compressed,
         createdAt: Date.now(),
         local: true
@@ -484,7 +472,7 @@
     });
   }
 
-  /* Start the gallery page: filters, tiles, lightbox and upload controls. */
+  /* Start the gallery page: tiles, lightbox and upload controls. */
   function initGallery() {
     var grid = document.getElementById("galleryGrid");
     if (!grid) {
@@ -493,20 +481,6 @@
 
     loadUploads();
     renderGallery();
-
-    var filterButtons = document.querySelectorAll("[data-filter]");
-    filterButtons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        activeCategory = button.getAttribute("data-filter") || "all";
-        filterButtons.forEach(function (other) {
-          var isActive = other === button;
-          other.classList.toggle("is-active", isActive);
-          other.setAttribute("aria-pressed", String(isActive));
-        });
-        closeLightbox();
-        renderGallery();
-      });
-    });
 
     grid.addEventListener("click", function (event) {
       var tile = event.target.closest("[data-photo-index]");
