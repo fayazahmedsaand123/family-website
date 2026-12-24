@@ -3471,3 +3471,184 @@ body.modal-open {
     border-color: #999999;
   }
 }
+
+/* 27. Language switch button and right-to-left layout for Sindhi. */
+.lang-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.lang-toggle:hover {
+  background: var(--surface-2);
+  border-color: var(--gold-400);
+}
+
+/* Use a Sindhi friendly font and remove letter spacing in RTL mode. */
+html[dir="rtl"] body {
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", var(--font-body);
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .brand-text,
+html[dir="rtl"] .stat-number,
+html[dir="rtl"] .timeline-year,
+html[dir="rtl"] .countdown-num,
+html[dir="rtl"] .countdown-value {
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .brand-text span,
+html[dir="rtl"] .stat-label,
+html[dir="rtl"] .gallery-badge,
+html[dir="rtl"] .meta-chip,
+html[dir="rtl"] .member-role,
+html[dir="rtl"] .member-generation,
+html[dir="rtl"] .member-card .member-relation,
+html[dir="rtl"] .modal-dialog .member-relation,
+html[dir="rtl"] .story-meta,
+html[dir="rtl"] .event-tag,
+html[dir="rtl"] .event-location,
+html[dir="rtl"] .event-status,
+html[dir="rtl"] .countdown-label,
+html[dir="rtl"] .footer-col h3,
+html[dir="rtl"] .lightbox-meta,
+html[dir="rtl"] .field label,
+html[dir="rtl"] .field-label {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Mirror decorative positions and aligned text for RTL pages. */
+html[dir="rtl"] .hero::before,
+html[dir="rtl"] .page-hero::before {
+  right: auto;
+  left: -130px;
+}
+
+html[dir="rtl"] .hero-badge,
+html[dir="rtl"] .memory-year {
+  left: auto;
+  right: 1rem;
+}
+
+html[dir="rtl"] .hero-visual::before {
+  inset: 1rem 1rem -0.6rem -0.6rem;
+}
+
+html[dir="rtl"] .featured-media::after {
+  inset: 14px 14px -12px -12px;
+}
+
+html[dir="rtl"] .tree-node,
+html[dir="rtl"] .modal-text,
+html[dir="rtl"] .event-date {
+  text-align: right;
+}
+
+html[dir="rtl"] .tree-node-arrow {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir="rtl"] .modal-close {
+  right: auto;
+  left: 0.9rem;
+}
+
+html[dir="rtl"] .story-dialog h2 {
+  padding-right: 0;
+  padding-left: 1.75rem;
+}
+
+html[dir="rtl"] .gallery-badge {
+  left: auto;
+  right: 0.7rem;
+}
+
+html[dir="rtl"] .gallery-zoom {
+  right: auto;
+  left: 0.7rem;
+}
+
+html[dir="rtl"] .story-card::before {
+  right: auto;
+  left: 1.1rem;
+}
+
+html[dir="rtl"] .timeline {
+  padding-left: 0;
+  padding-right: 1.5rem;
+}
+
+html[dir="rtl"] .timeline::before {
+  left: auto;
+  right: 5px;
+}
+
+html[dir="rtl"] .timeline-item::before {
+  left: auto;
+  right: -1.5rem;
+}
+
+html[dir="rtl"] .notice {
+  padding-left: 1.15rem;
+  padding-right: 3rem;
+}
+
+html[dir="rtl"] .notice::before {
+  left: auto;
+  right: 1.15rem;
+}
+
+html[dir="rtl"] .back-to-top {
+  right: auto;
+  left: 1rem;
+}
+
+html[dir="rtl"] .guestbook-note,
+html[dir="rtl"] .guestbook-entry {
+  border-left: 1px solid var(--border);
+  border-right: 4px solid var(--gold-400);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+@media (min-width: 640px) {
+  html[dir="rtl"] .back-to-top {
+    left: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  html[dir="rtl"] .timeline {
+    padding-left: 0;
+    padding-right: 2.25rem;
+  }
+
+  html[dir="rtl"] .timeline::before {
+    right: 8px;
+    left: auto;
+  }
+
+  html[dir="rtl"] .timeline-item::before {
+    right: -2.25rem;
+    left: auto;
+  }
+}

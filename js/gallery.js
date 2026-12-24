@@ -35,6 +35,30 @@
       .replace(/'/g, "&#39;");
   }
 
+  /* Translate a key using the shared language helper in main.js. */
+  function t(key, vars) {
+    if (window.FAMILY_I18N && typeof window.FAMILY_I18N.t === "function") {
+      return window.FAMILY_I18N.t(key, vars);
+    }
+    return key;
+  }
+
+  /* Return the photo name in the active language when a translation exists. */
+  function photoTitle(photo) {
+    if (window.FAMILY_I18N && window.FAMILY_I18N.getLang() === "sd" && photo.titleSd) {
+      return photo.titleSd;
+    }
+    return photo.title || "";
+  }
+
+  /* Return the photo description in the active language when available. */
+  function photoCaption(photo) {
+    if (window.FAMILY_I18N && window.FAMILY_I18N.getLang() === "sd" && photo.captionSd) {
+      return photo.captionSd;
+    }
+    return photo.caption || "";
+  }
+
   /* Check whether localStorage can be used in this browser. */
   function storageAvailable() {
     try {
@@ -96,17 +120,18 @@
 
   /* Build the HTML for one photo tile in the grid. */
   function buildPhotoCard(photo, index) {
-    var badge = photo.local ? '<span class="gallery-badge">Your upload</span>' : "";
+    var badge = photo.local ? '<span class="gallery-badge">' + escapeHtml(t("jsBadgeYourUpload")) + "</span>" : "";
+    var title = photoTitle(photo);
     return (
       '<article class="gallery-item">' +
-        '<button class="gallery-thumb" type="button" data-photo-index="' + index + '" aria-label="Open photo: ' + escapeHtml(photo.title) + '">' +
+        '<button class="gallery-thumb" type="button" data-photo-index="' + index + '" aria-label="' + escapeHtml(t("jsOpenPhoto", { title: title })) + '">' +
           badge +
-          '<img src="' + escapeHtml(photo.image) + '" alt="' + escapeHtml(photo.title) + '" width="600" height="450" loading="lazy">' +
+          '<img src="' + escapeHtml(photo.image) + '" alt="' + escapeHtml(title) + '" width="600" height="450" loading="lazy">' +
           '<span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span>' +
         "</button>" +
         '<div class="gallery-caption">' +
-          "<h3>" + escapeHtml(photo.title) + "</h3>" +
-          "<p>" + escapeHtml(photo.caption) + "</p>" +
+          "<h3>" + escapeHtml(title) + "</h3>" +
+          "<p>" + escapeHtml(photoCaption(photo)) + "</p>" +
         "</div>" +
       "</article>"
     );
@@ -124,7 +149,7 @@
 
     var countEl = document.getElementById("galleryCount");
     if (countEl) {
-      countEl.textContent = "Showing " + visiblePhotos.length + " photos";
+      countEl.textContent = t("jsShowing", { n: visiblePhotos.length });
     }
     var emptyEl = document.getElementById("galleryEmpty");
     if (emptyEl) {
@@ -138,22 +163,23 @@
     if (!photo) {
       return;
     }
+    var title = photoTitle(photo);
     var image = document.getElementById("lightboxImage");
     if (image) {
       image.src = photo.image;
-      image.alt = photo.title || "Family photo";
+      image.alt = title || t("jsPhotoAlt");
     }
-    var title = document.getElementById("lightboxTitle");
-    if (title) {
-      title.textContent = photo.title || "";
+    var titleEl = document.getElementById("lightboxTitle");
+    if (titleEl) {
+      titleEl.textContent = title;
     }
     var text = document.getElementById("lightboxText");
     if (text) {
-      text.textContent = photo.caption || "";
+      text.textContent = photoCaption(photo);
     }
     var counter = document.getElementById("lightboxCounter");
     if (counter) {
-      counter.textContent = currentIndex + 1 + " of " + visiblePhotos.length;
+      counter.textContent = t("jsCounter", { current: currentIndex + 1, total: visiblePhotos.length });
     }
     var removeBtn = document.getElementById("lightboxRemove");
     if (removeBtn) {
@@ -230,7 +256,7 @@
     if (!photo || !photo.local) {
       return;
     }
-    var confirmed = window.confirm("Remove \"" + photo.title + "\" from this browser? This cannot be undone.");
+    var confirmed = window.confirm(t("jsConfirmRemove", { title: photoTitle(photo) }));
     if (!confirmed) {
       return;
     }
@@ -240,7 +266,7 @@
     saveUploads();
     closeLightbox();
     renderGallery();
-    setUploadStatus("Photo removed from this browser.", false);
+    setUploadStatus(t("jsRemoved"), false);
   }
 
   /* Show a short status line inside the upload panel. */
@@ -262,7 +288,7 @@
     }
     panel.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close Upload" : "Add Your Photo";
+    toggle.textContent = open ? t("uploadToggleClose") : t("uploadToggle");
     if (open) {
       var fileInput = document.getElementById("uploadFile");
       if (fileInput) {
@@ -360,12 +386,12 @@
     }
     var file = fileInput.files[0];
     if (ALLOWED_TYPES.indexOf(file.type) === -1) {
-      setUploadStatus("Please choose a JPG, PNG, WEBP or GIF image.", true);
+      setUploadStatus(t("jsBadImage"), true);
       fileInput.value = "";
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      setUploadStatus("That photo is larger than 8 MB. Please choose a smaller one.", true);
+      setUploadStatus(t("jsTooLarge"), true);
       fileInput.value = "";
       return;
     }
@@ -377,13 +403,13 @@
         previewImage.src = dataUrl;
       }
       if (previewName) {
-        previewName.textContent = file.name + " - ready to save";
+        previewName.textContent = t("jsReadyToSave", { name: file.name });
       }
       if (preview) {
         preview.classList.add("has-image");
       }
     }).catch(function () {
-      setUploadStatus("This image could not be read. Please try another photo.", true);
+      setUploadStatus(t("jsReadFailed"), true);
     });
   }
 
@@ -394,43 +420,43 @@
     var titleInput = document.getElementById("uploadTitle");
     var captionInput = document.getElementById("uploadCaption");
     if (!fileInput || !fileInput.files || !fileInput.files.length) {
-      setUploadStatus("Please choose a photo first.", true);
+      setUploadStatus(t("jsPickPhoto"), true);
       return;
     }
     var file = fileInput.files[0];
     if (ALLOWED_TYPES.indexOf(file.type) === -1) {
-      setUploadStatus("Please choose a JPG, PNG, WEBP or GIF image.", true);
+      setUploadStatus(t("jsBadImage"), true);
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      setUploadStatus("That photo is larger than 8 MB. Please choose a smaller one.", true);
+      setUploadStatus(t("jsTooLarge"), true);
       return;
     }
     var title = titleInput ? titleInput.value.trim() : "";
     var caption = captionInput ? captionInput.value.trim() : "";
     if (!title) {
-      setUploadStatus("Please add a name for the photo.", true);
+      setUploadStatus(t("jsNeedName"), true);
       if (titleInput) {
         titleInput.focus();
       }
       return;
     }
     if (!caption) {
-      setUploadStatus("Please add a description for the photo.", true);
+      setUploadStatus(t("jsNeedDescription"), true);
       if (captionInput) {
         captionInput.focus();
       }
       return;
     }
     if (uploads.length >= MAX_UPLOADS) {
-      setUploadStatus("You can save up to " + MAX_UPLOADS + " photos in this browser. Remove one before adding another.", true);
+      setUploadStatus(t("jsLimit"), true);
       return;
     }
     if (!storageAvailable()) {
-      setUploadStatus("This browser is blocking local storage, so photos cannot be saved here.", true);
+      setUploadStatus(t("jsNoStorage"), true);
       return;
     }
-    setUploadStatus("Saving your photo...", false);
+    setUploadStatus(t("jsSaving"), false);
     readFileAsDataUrl(file).then(function (dataUrl) {
       return compressImage(dataUrl, file.type);
     }).then(function (compressed) {
@@ -447,7 +473,7 @@
       uploads = nextUploads;
       if (!saveUploads()) {
         uploads = previous;
-        setUploadStatus("This browser has no room to save the photo. Try a smaller image or remove an old upload.", true);
+        setUploadStatus(t("jsStorageFull"), true);
         return;
       }
       resetUploadForm();
@@ -459,7 +485,7 @@
         var newText = document.createElement("p");
         newText.className = "sr-only";
         newText.setAttribute("role", "status");
-        newText.textContent = "Photo saved in this browser.";
+        newText.textContent = t("jsSavedSr");
         document.body.appendChild(newText);
         window.setTimeout(function () {
           if (newText.parentNode) {
@@ -468,7 +494,7 @@
         }, 1500);
       }
     }).catch(function () {
-      setUploadStatus("This image could not be saved. Please try another photo.", true);
+      setUploadStatus(t("jsSaveFailed"), true);
     });
   }
 
@@ -535,6 +561,18 @@
         showPhoto(-1);
       });
     }
+
+    document.addEventListener("family:languagechange", function () {
+      var panel = document.getElementById("uploadPanel");
+      var toggle = document.getElementById("toggleUpload");
+      if (panel && toggle) {
+        toggle.textContent = panel.hidden ? t("uploadToggle") : t("uploadToggleClose");
+      }
+      renderGallery();
+      if (lightbox && !lightbox.hidden) {
+        renderLightbox();
+      }
+    });
 
     var nextBtn = document.getElementById("lightboxNext");
     if (nextBtn) {

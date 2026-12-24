@@ -172,18 +172,18 @@ window.FAMILY_DATA = {
 
   /* Photo gallery items. Categories: Events, Weddings, Eid, Trips. */
   gallery: [
-    { id: "g1", title: "Event Photo 1", category: "Events", image: "assets/images/gallery-1.svg", caption: "A happy gathering at a family event." },
-    { id: "g2", title: "Event Photo 2", category: "Events", image: "assets/images/gallery-2.svg", caption: "Smiles and conversation during the event." },
-    { id: "g3", title: "Event Photo 3", category: "Events", image: "assets/images/gallery-3.svg", caption: "The whole group in one frame." },
-    { id: "g4", title: "Wedding Photo 1", category: "Weddings", image: "assets/images/gallery-4.svg", caption: "Flowers and celebration at a family wedding." },
-    { id: "g5", title: "Wedding Photo 2", category: "Weddings", image: "assets/images/gallery-5.svg", caption: "A joyful moment from the wedding day." },
-    { id: "g6", title: "Wedding Photo 3", category: "Weddings", image: "assets/images/gallery-6.svg", caption: "Family members together at the celebration." },
-    { id: "g7", title: "Eid Photo 1", category: "Eid", image: "assets/images/gallery-7.svg", caption: "Eid morning greetings and sweets." },
-    { id: "g8", title: "Eid Photo 2", category: "Eid", image: "assets/images/gallery-8.svg", caption: "The dinner table full of favourite dishes." },
-    { id: "g9", title: "Eid Photo 3", category: "Eid", image: "assets/images/gallery-9.svg", caption: "Younger members enjoying the Eid gifts." },
-    { id: "g10", title: "Trip Photo 1", category: "Trips", image: "assets/images/gallery-10.svg", caption: "A scenic stop on a family road trip." },
-    { id: "g11", title: "Trip Photo 2", category: "Trips", image: "assets/images/gallery-11.svg", caption: "Laughs on the way to the hills." },
-    { id: "g12", title: "Trip Photo 3", category: "Trips", image: "assets/images/gallery-12.svg", caption: "The view we still talk about." }
+    { id: "g1", title: "Event Photo 1", titleSd: "تقريب جي تصوير 1", category: "Events", image: "assets/images/gallery-1.svg", caption: "A happy gathering at a family event.", captionSd: "خانداني تقريب ۾ هڪ خوشگوار گڏجاڻي." },
+    { id: "g2", title: "Event Photo 2", titleSd: "تقريب جي تصوير 2", category: "Events", image: "assets/images/gallery-2.svg", caption: "Smiles and conversation during the event.", captionSd: "تقريب دوران مرڪ ۽ ڳالهيون." },
+    { id: "g3", title: "Event Photo 3", titleSd: "تقريب جي تصوير 3", category: "Events", image: "assets/images/gallery-3.svg", caption: "The whole group in one frame.", captionSd: "سڄو گروهه هڪ تصوير ۾." },
+    { id: "g4", title: "Wedding Photo 1", titleSd: "شادي جي تصوير 1", category: "Weddings", image: "assets/images/gallery-4.svg", caption: "Flowers and celebration at a family wedding.", captionSd: "خانداني شادي ۾ گل ۽ خوشيون." },
+    { id: "g5", title: "Wedding Photo 2", titleSd: "شادي جي تصوير 2", category: "Weddings", image: "assets/images/gallery-5.svg", caption: "A joyful moment from the wedding day.", captionSd: "شادي جي ڏينهن جو هڪ خوشگوار لمحو." },
+    { id: "g6", title: "Wedding Photo 3", titleSd: "شادي جي تصوير 3", category: "Weddings", image: "assets/images/gallery-6.svg", caption: "Family members together at the celebration.", captionSd: "تقريب ۾ گڏ خاندان جا فرد." },
+    { id: "g7", title: "Eid Photo 1", titleSd: "عيد جي تصوير 1", category: "Eid", image: "assets/images/gallery-7.svg", caption: "Eid morning greetings and sweets.", captionSd: "عيد جي صبح جون مبارڪون ۽ مٺايون." },
+    { id: "g8", title: "Eid Photo 2", titleSd: "عيد جي تصوير 2", category: "Eid", image: "assets/images/gallery-8.svg", caption: "The dinner table full of favourite dishes.", captionSd: "پسنديده کاڌن سان ڀريل کاڌي جو ميز." },
+    { id: "g9", title: "Eid Photo 3", titleSd: "عيد جي تصوير 3", category: "Eid", image: "assets/images/gallery-9.svg", caption: "Younger members enjoying the Eid gifts.", captionSd: "ننڍڙا فرد عيد جا تحفا وٺندي خوش." },
+    { id: "g10", title: "Trip Photo 1", titleSd: "سفر جي تصوير 1", category: "Trips", image: "assets/images/gallery-10.svg", caption: "A scenic stop on a family road trip.", captionSd: "خانداني سفر دوران هڪ خوبصورت جاءِ تي وقفو." },
+    { id: "g11", title: "Trip Photo 2", titleSd: "سفر جي تصوير 2", category: "Trips", image: "assets/images/gallery-11.svg", caption: "Laughs on the way to the hills.", captionSd: "جبلن ڏانهن وڃڻ دوران مرڪون." },
+    { id: "g12", title: "Trip Photo 3", titleSd: "سفر جي تصوير 3", category: "Trips", image: "assets/images/gallery-12.svg", caption: "The view we still talk about.", captionSd: "اهو منظر جنهن بابت اسين اڃا به ڳالهايون ٿا." }
   ],
 
   /* Important family events shown on the timeline page. */
