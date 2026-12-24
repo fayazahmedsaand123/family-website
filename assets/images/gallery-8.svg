@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Eid photo placeholder 2">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b5e45"/>
+      <stop offset="1" stop-color="#0f3a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="150" cy="120" r="58" fill="#d8b34a"/>
+  <circle cx="172" cy="104" r="50" fill="#1b5e45"/>
+  <g fill="#f7eed6">
+    <circle cx="290" cy="90" r="4"/>
+    <circle cx="380" cy="150" r="3"/>
+    <circle cx="470" cy="90" r="4"/>
+    <circle cx="530" cy="190" r="3"/>
+    <circle cx="90" cy="230" r="3"/>
+    <circle cx="250" cy="180" r="2.5"/>
+  </g>
+  <g>
+    <line x1="310" y1="30" x2="310" y2="96" stroke="#c19a2e" stroke-width="3"/>
+    <rect x="286" y="96" width="48" height="20" rx="6" fill="#c19a2e"/>
+    <rect x="294" y="116" width="32" height="68" rx="10" fill="#d8b34a"/>
+    <line x1="450" y1="30" x2="450" y2="96" stroke="#c19a2e" stroke-width="3"/>
+    <rect x="426" y="96" width="48" height="20" rx="6" fill="#c19a2e"/>
+    <rect x="434" y="116" width="32" height="68" rx="10" fill="#d8b34a"/>
+    <line x1="540" y1="30" x2="540" y2="96" stroke="#c19a2e" stroke-width="3"/>
+    <rect x="516" y="96" width="48" height="20" rx="6" fill="#c19a2e"/>
+    <rect x="524" y="116" width="32" height="68" rx="10" fill="#d8b34a"/>
+  </g>
+  <path d="M0 372c120-26 210-30 310-18s190 14 290-6v102H0z" fill="#0b2a1f"/>
+  <text x="300" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#f7eed6">Eid Photo 2</text>
+</svg>

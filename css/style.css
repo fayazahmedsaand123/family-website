@@ -1,0 +1,3473 @@
+/* =========================================================
+   FAMILY HERITAGE - SHARED STYLES (mobile first)
+   A warm green, antique gold and ivory design with a refined
+   editorial serif for headings and a clean system sans for text.
+   Sections:
+   1. Design tokens (light and dark mode)
+   2. Base reset and typography
+   3. Layout helpers, eyebrows, buttons, reveal
+   4. Header and navigation
+   5. Theme and menu buttons
+   6. Hero section
+   7. Statistics band
+   8. Featured memory
+   9. Explore cards
+   10. Inner page banner
+   11. Form fields, notices and shared messages
+   12. Members page
+   13. Family tree page
+   14. Modal popup and story reader
+   15. Gallery page
+   16. Lightbox viewer
+   17. Timeline page
+   18. Stories page
+   19. Events page
+   20. Guestbook page
+   21. About page
+   22. Gallery upload panel
+   23. Responsive breakpoints
+   24. Reduced motion and print
+   ========================================================= */
+
+/* 1. Design tokens: light mode palette, shadows and fonts. */
+:root {
+  --green-900: #0f392a;
+  --green-800: #154a37;
+  --green-700: #1c5c45;
+  --green-600: #247457;
+  --green-500: #2f8f68;
+  --green-100: #e4f0e9;
+  --green-50: #f0f7f3;
+  --gold-700: #7a5f14;
+  --gold-600: #9a7a1f;
+  --gold-500: #b8892b;
+  --gold-400: #d4af54;
+  --gold-300: #e6cc86;
+  --gold-100: #f6edd6;
+  --gold-50: #fbf6e9;
+  --cream: #faf6ec;
+  --surface: #ffffff;
+  --surface-2: #f4efe2;
+  --surface-3: #efe9d9;
+  --ink: #182620;
+  --ink-soft: #2f3f37;
+  --muted: #5d6c64;
+  --border: #e6dfcf;
+  --border-strong: #d6cdb6;
+  --navy: #0c1a2b;
+  --navy-2: #122740;
+  --header-bg: rgba(250, 246, 236, 0.86);
+  --link: #1c5c45;
+  --accent: #1c5c45;
+  --eyebrow: #9a7a1f;
+  --icon-bg: linear-gradient(135deg, #e4f0e9, #f6edd6);
+  --icon-color: #1c5c45;
+  --shadow-xs: 0 1px 2px rgba(15, 57, 42, 0.06);
+  --shadow-sm: 0 2px 10px rgba(15, 57, 42, 0.06), 0 1px 2px rgba(15, 57, 42, 0.04);
+  --shadow-md: 0 14px 34px rgba(15, 57, 42, 0.1), 0 2px 6px rgba(15, 57, 42, 0.05);
+  --shadow-lg: 0 28px 60px rgba(15, 57, 42, 0.18), 0 6px 16px rgba(15, 57, 42, 0.08);
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --transition: 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: light;
+}
+
+/* Dark mode token overrides: deep emerald surfaces with soft gold accents. */
+[data-theme="dark"] {
+  --cream: #0c1512;
+  --surface: #13201b;
+  --surface-2: #182822;
+  --surface-3: #1e312a;
+  --ink: #eef4ef;
+  --ink-soft: #d3e0d7;
+  --muted: #a4b6ab;
+  --border: #26382f;
+  --border-strong: #34493e;
+  --green-100: #173027;
+  --green-50: #12251e;
+  --gold-100: #2a2415;
+  --gold-50: #221e12;
+  --header-bg: rgba(12, 21, 18, 0.86);
+  --link: #dfba5c;
+  --accent: #dfba5c;
+  --eyebrow: #d4af54;
+  --icon-bg: linear-gradient(135deg, #1b342b, #2a2415);
+  --icon-color: #d4af54;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 28px 60px rgba(0, 0, 0, 0.52);
+  color-scheme: dark;
+}
+
+/* 2. Base reset and typography. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(1100px 520px at 100% -5%, rgba(212, 175, 84, 0.1), transparent 60%),
+    radial-gradient(900px 500px at -10% 25%, rgba(47, 143, 104, 0.07), transparent 55%);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* The hidden attribute must always win over display rules. */
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--gold-300);
+  color: var(--navy);
+}
+
+/* Clear gold focus outline for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--gold-400);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link lets keyboard users jump straight to the page content. */
+.skip-link {
+  position: absolute;
+  top: -70px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--green-700);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* 3. Layout helpers, eyebrows, buttons and reveal helper. */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section {
+  padding-block: 3.75rem;
+}
+
+.section-head {
+  max-width: 660px;
+  margin: 0 auto 2.75rem;
+  text-align: center;
+}
+
+.section-head h2 {
+  font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+}
+
+.section-head p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+/* Small uppercase label with a fine gold rule on the left. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-400), transparent);
+}
+
+/* Centered eyebrows get a matching rule on the right side. */
+.section-head .eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(270deg, var(--gold-400), transparent);
+}
+
+.text-gold {
+  color: var(--gold-500);
+}
+
+[data-theme="dark"] .text-gold {
+  color: var(--gold-400);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.65rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition),
+    background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-700), var(--green-600));
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(21, 74, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--green-800), var(--green-700));
+  box-shadow: 0 16px 30px rgba(21, 74, 55, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--green-100);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: #16201b;
+  box-shadow: 0 10px 24px rgba(212, 175, 84, 0.18);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+}
+
+[data-theme="dark"] .btn-outline:hover {
+  background: rgba(212, 175, 84, 0.12);
+}
+
+/* Soft scroll reveal helper used by the timeline page. */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 4. Header and navigation. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+}
+
+/* Thin green and gold ribbon along the very top of the header. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-700), var(--gold-400) 50%, var(--green-700));
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 74px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, var(--green-700), var(--green-500));
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 1.5px rgba(212, 175, 84, 0.45), var(--shadow-sm);
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.brand-text span {
+  display: block;
+  margin-top: 0.18rem;
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Mobile menu panel opens under the sticky header. */
+.primary-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 0.65rem 1.25rem 1.1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.primary-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav-list a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-list a.is-active {
+  background: var(--green-100);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 5. Theme and menu buttons in the header. */
+.nav-toggle,
+.theme-toggle {
+  display: inline-grid;
+  place-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.nav-toggle:hover,
+.theme-toggle:hover {
+  background: var(--surface-2);
+  border-color: var(--gold-400);
+}
+
+/* Hamburger bars turn into a cross when the menu is open. */
+.nav-toggle {
+  gap: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.theme-toggle .icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* 6. Hero section on the home page. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 3.25rem 4.25rem;
+  background:
+    radial-gradient(900px 500px at 88% 8%, rgba(212, 175, 84, 0.22), transparent 60%),
+    radial-gradient(700px 420px at 0% 100%, rgba(47, 143, 104, 0.16), transparent 60%),
+    linear-gradient(165deg, var(--green-50) 0%, var(--cream) 55%, var(--gold-50) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Decorative concentric rings in the top right corner. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -130px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 137, 43, 0.25);
+  box-shadow: 0 0 0 40px rgba(184, 137, 43, 0.05), 0 0 0 80px rgba(184, 137, 43, 0.035);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-copy h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.6rem, 8vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+/* The last word of the family name is set in gold italics. */
+.hero-copy h1 .text-gold {
+  font-style: italic;
+  padding-right: 0.04em;
+}
+
+.hero-text {
+  max-width: 54ch;
+  margin-bottom: 2rem;
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  animation: rise-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.18s both;
+}
+
+/* Offset gold frame sits behind the hero picture. */
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 1rem -0.6rem -0.6rem 1rem;
+  border: 1.5px solid var(--gold-400);
+  border-radius: var(--radius-xl);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero-visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-badge {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid rgba(212, 175, 84, 0.45);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hero-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-300));
+}
+
+/* Gentle rise-in entrance for the hero content. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-copy > * {
+  animation: rise-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero-copy > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.hero-copy > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.hero-copy > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+/* 7. Statistics band with animated counters. */
+.stats-section {
+  position: relative;
+  z-index: 2;
+  margin-top: -1.75rem;
+  padding-block: 0 3.75rem;
+}
+
+.stats-grid {
+  display: grid;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card {
+  position: relative;
+  padding: 1.75rem 1rem;
+  text-align: center;
+  transition: background var(--transition);
+}
+
+.stat-card + .stat-card {
+  border-top: 1px solid var(--border);
+}
+
+.stat-card:hover {
+  background: var(--green-50);
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 8. Featured memory section on the home page. */
+.featured-section {
+  background: linear-gradient(180deg, var(--surface-2), var(--cream));
+  border-block: 1px solid var(--border);
+}
+
+.featured-grid {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.featured-media {
+  position: relative;
+  z-index: 0;
+  margin: 0;
+}
+
+/* Offset gold outline behind the memory photo. */
+.featured-media::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 14px -12px -12px 14px;
+  border: 1.5px solid var(--gold-400);
+  border-radius: var(--radius-xl);
+  opacity: 0.5;
+}
+
+.featured-media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-md);
+}
+
+.memory-year {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-300));
+  color: #1d1a10;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.featured-copy h2 {
+  font-size: clamp(1.9rem, 4.4vw, 2.8rem);
+}
+
+.featured-copy p {
+  max-width: 52ch;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* 9. Explore cards linking to every page. */
+.explore-grid {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.explore-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+/* Gold to green accent line slides in along the top of each card. */
+.explore-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-400), var(--green-500));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.explore-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-300);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.explore-card:hover::before {
+  opacity: 1;
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.65rem;
+  border-radius: 16px;
+  background: var(--icon-bg);
+  color: var(--icon-color);
+  box-shadow: inset 0 0 0 1px rgba(184, 137, 43, 0.18);
+}
+
+.card-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.explore-card h3 {
+  margin-bottom: 0.15rem;
+  font-size: 1.28rem;
+}
+
+.explore-card p {
+  margin-bottom: 1rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.card-link {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+/* 10. Inner page banner shared by every page except the home page. */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 3rem 3.25rem;
+  background:
+    radial-gradient(700px 380px at 92% 0%, rgba(212, 175, 84, 0.22), transparent 62%),
+    radial-gradient(560px 320px at 0% 100%, rgba(47, 143, 104, 0.16), transparent 62%),
+    linear-gradient(160deg, var(--green-50) 0%, var(--cream) 60%, var(--gold-50) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -110px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 137, 43, 0.24);
+  box-shadow: 0 0 0 32px rgba(184, 137, 43, 0.05), 0 0 0 64px rgba(184, 137, 43, 0.035);
+  pointer-events: none;
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.1rem, 5.6vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+
+.page-hero p {
+  max-width: 62ch;
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* Row that places the page intro beside an action button on large screens. */
+.page-hero-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+/* Toolbar on the members page. */
+.members-toolbar {
+  padding-block: 2.25rem 1.25rem;
+}
+
+.toolbar-grid {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 11. Form fields, notices and shared empty states. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label,
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--gold-400);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px rgba(36, 116, 87, 0.16);
+}
+
+[data-theme="dark"] .field input:focus,
+[data-theme="dark"] .field select:focus,
+[data-theme="dark"] .field textarea:focus {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 4px rgba(212, 175, 84, 0.18);
+}
+
+/* Results count line above member cards. */
+.results-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.results-meta strong {
+  color: var(--ink);
+}
+
+/* Shared empty state panel with a soft gold dashed border. */
+.empty-state {
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px dashed var(--gold-400);
+  border-radius: var(--radius-lg);
+  color: var(--muted);
+}
+
+.empty-state h3 {
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+
+.empty-state p {
+  margin-bottom: 0;
+}
+
+/* Shared privacy and information notice strip. */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.95rem 1.15rem;
+  margin-top: 1.5rem;
+  background: var(--gold-50);
+  border: 1px solid var(--gold-300);
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.notice::before {
+  content: "i";
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: var(--gold-500);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* 12. Members page cards. */
+.members-section {
+  padding-block: 0.5rem 3.75rem;
+}
+
+.members-grid {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.65rem 1.25rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+/* Gold accent line slides along the top of the card on hover. */
+.member-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(90deg, var(--gold-400), var(--green-500));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-300);
+  box-shadow: var(--shadow-md);
+}
+
+.member-card:hover::before {
+  opacity: 1;
+}
+
+.member-photo {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--gold-400), var(--green-500));
+  box-shadow: var(--shadow-sm);
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-2);
+  border: 3px solid var(--surface);
+}
+
+.member-card h3 {
+  margin-bottom: 0.2rem;
+  font-size: 1.28rem;
+}
+
+.member-role {
+  margin-bottom: 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.member-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.meta-chip.is-gold {
+  background: var(--gold-100);
+  color: var(--gold-700);
+}
+
+[data-theme="dark"] .meta-chip.is-gold {
+  color: var(--gold-300);
+}
+
+.member-bio {
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.member-relation {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  width: 100%;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.member-relation strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 13. Family tree page and its three generation columns. */
+.tree-section {
+  padding-block: 2.25rem 3.75rem;
+}
+
+.tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.tree-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tree-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-600), var(--green-500));
+}
+
+.tree-legend span:nth-child(2) i {
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+}
+
+.tree-legend span:nth-child(3) i {
+  background: linear-gradient(135deg, var(--navy-2), var(--navy));
+}
+
+.tree-wrapper {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.generation {
+  padding: 1.5rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.generation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.generation-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.generation-count {
+  flex-shrink: 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--gold-100);
+  color: var(--gold-700);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .generation-count {
+  color: var(--gold-300);
+}
+
+.generation-members {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  transition: transform var(--transition), border-color var(--transition),
+    box-shadow var(--transition), background var(--transition);
+}
+
+.tree-node:hover {
+  transform: translateY(-2px);
+  background: var(--surface);
+  border-color: var(--gold-400);
+  box-shadow: var(--shadow-md);
+}
+
+.tree-node img {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-300);
+  background: var(--surface);
+}
+
+.tree-node-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.tree-node-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.tree-node-role {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tree-node-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  color: var(--gold-500);
+  transition: transform var(--transition);
+}
+
+.tree-node:hover .tree-node-arrow {
+  transform: translateX(4px);
+}
+
+/* 14. Modal popup and story reader shared by tree and stories pages. */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(9, 24, 18, 0.66);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: fade-in 0.25s ease both;
+}
+
+.modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: pop-in 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.modal-close:hover {
+  background: var(--gold-100);
+  border-color: var(--gold-400);
+  transform: rotate(90deg);
+}
+
+.modal-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.15rem;
+  padding-right: 2rem;
+  text-align: center;
+}
+
+.modal-head img {
+  width: 108px;
+  height: 108px;
+  margin-bottom: 0.35rem;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--gold-400), var(--green-500));
+}
+
+.modal-head h2 {
+  margin-bottom: 0;
+  font-size: 1.75rem;
+}
+
+.modal-role {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.modal-body {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.3rem;
+}
+
+.modal-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed var(--border-strong);
+  font-size: 0.92rem;
+}
+
+.modal-row dt {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.modal-row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--ink);
+}
+
+.modal-bio {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* Wide reader variant used for full stories. */
+.modal-panel.is-wide {
+  max-width: 720px;
+  padding: 2.25rem 1.6rem 1.75rem;
+}
+
+.story-reader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.story-reader-title {
+  margin-bottom: 0.3rem;
+  padding-right: 1.75rem;
+  font-size: clamp(1.6rem, 4.2vw, 2.15rem);
+  line-height: 1.2;
+}
+
+.story-reader-byline {
+  margin-bottom: 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.story-reader-body p {
+  font-size: 1.03rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.story-reader-body p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 15. Gallery page grid and filters. */
+.gallery-section {
+  padding-block: 2.25rem 3.75rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.2rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--gold-400);
+  transform: translateY(-1px);
+}
+
+.filter-btn.is-active {
+  background: linear-gradient(135deg, var(--green-700), var(--green-600));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(21, 74, 55, 0.25);
+}
+
+[data-theme="dark"] .filter-btn.is-active {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: #16201b;
+  box-shadow: 0 6px 16px rgba(212, 175, 84, 0.18);
+}
+
+/* Count line shown above the gallery grid. */
+.results-count {
+  margin: 0 0 1.15rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.gallery-grid {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-300);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--surface-2);
+}
+
+.gallery-thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.gallery-item:hover .gallery-thumb img {
+  transform: scale(1.06);
+}
+
+.gallery-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 1;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+  color: #1d1a10;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-zoom {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(12, 26, 43, 0.72);
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.gallery-zoom svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gallery-item:hover .gallery-zoom,
+.gallery-thumb:focus-visible .gallery-zoom {
+  opacity: 1;
+  transform: none;
+}
+
+.gallery-caption {
+  padding: 0.95rem 1rem 1.05rem;
+}
+
+.gallery-category {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.gallery-caption h3 {
+  margin-bottom: 0.15rem;
+  font-size: 1.12rem;
+}
+
+.gallery-caption p {
+  margin-bottom: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* 16. Lightbox viewer for gallery photos. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(8, 20, 15, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: fade-in 0.22s ease both;
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: var(--radius);
+  border: 1px solid rgba(212, 175, 84, 0.35);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+  background: var(--surface);
+}
+
+.lightbox-caption {
+  width: 100%;
+  max-width: 680px;
+  text-align: center;
+  color: #f4efe2;
+}
+
+.lightbox-caption h3 {
+  margin-bottom: 0.2rem;
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.lightbox-caption p {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(244, 239, 226, 0.82);
+}
+
+.lightbox-meta {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.lightbox-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(244, 239, 226, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.lightbox-btn:hover {
+  background: rgba(212, 175, 84, 0.25);
+  border-color: var(--gold-300);
+  transform: translateY(-1px);
+}
+
+.lightbox-btn.is-danger {
+  border-color: rgba(240, 140, 120, 0.5);
+  color: #ffd9d0;
+}
+
+.lightbox-btn.is-danger:hover {
+  background: rgba(196, 72, 48, 0.4);
+  border-color: #f0a090;
+}
+
+/* 17. Timeline page vertical story line. */
+.timeline-section {
+  padding-block: 2.5rem 3.75rem;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+/* Vertical line running behind the timeline cards. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 5px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold-400), var(--green-500) 55%, var(--green-100));
+}
+
+.timeline-item {
+  position: relative;
+}
+
+/* Round marker on the vertical line for each year. */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 1.45rem;
+  left: -1.5rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--gold-500);
+  box-shadow: 0 0 0 4px var(--cream);
+}
+
+.timeline-card {
+  padding: 1.4rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.timeline-card:hover {
+  border-color: var(--gold-300);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.timeline-year {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--gold-500);
+}
+
+.timeline-card h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.28rem;
+}
+
+.timeline-card p {
+  margin-bottom: 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 18. Stories page cards and story meta. */
+.stories-section {
+  padding-block: 2.25rem 3.75rem;
+}
+
+.stories-grid {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.story-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem 1.5rem 1.45rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+/* Decorative serif opening quote in the corner of each story card. */
+.story-card::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.35rem;
+  right: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  line-height: 1;
+  color: var(--gold-400);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.story-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-300);
+  box-shadow: var(--shadow-md);
+}
+
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.story-card h2 {
+  margin-bottom: 0.45rem;
+  font-size: 1.42rem;
+  line-height: 1.24;
+}
+
+.story-excerpt {
+  margin-bottom: 1.1rem;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.story-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.story-teller {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.story-teller strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.story-read-btn {
+  flex-shrink: 0;
+  padding: 0.62rem 1.2rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.story-read-btn:hover {
+  background: var(--green-100);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .story-read-btn:hover {
+  background: rgba(212, 175, 84, 0.14);
+}
+
+/* 19. Events page cards and live countdown boxes. */
+.events-section {
+  padding-block: 2.25rem 3.75rem;
+}
+
+.events-grid {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  padding: 1.4rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-300);
+  box-shadow: var(--shadow-md);
+}
+
+/* Gold date block on the left of each event card. */
+.event-date {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  padding: 0.65rem 0.25rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(160deg, var(--gold-100), var(--gold-50));
+  border: 1px solid var(--gold-300);
+  text-align: center;
+}
+
+.event-month {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+
+[data-theme="dark"] .event-month {
+  color: var(--gold-300);
+}
+
+.event-day {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.event-year {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.event-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.event-body h2 {
+  margin-bottom: 0;
+  font-size: 1.28rem;
+  line-height: 1.25;
+}
+
+.event-location {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--eyebrow);
+}
+
+.event-description {
+  margin: 0.35rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  margin-top: 0.55rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.event-status.is-past {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+
+.event-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Live countdown boxes under upcoming events. */
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+  padding: 0.45rem 0.55rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+
+.countdown-value {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  margin-top: 0.15rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 20. Guestbook page form and message wall. */
+.guestbook-section {
+  padding-block: 2.25rem 3.75rem;
+}
+
+.guestbook-layout {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.guestbook-form-card {
+  padding: 1.5rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.guestbook-form-card h2 {
+  font-size: 1.45rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.form-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.form-status {
+  min-height: 1.4em;
+  margin: 0.85rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.form-status.is-error {
+  color: #b23a2a;
+}
+
+[data-theme="dark"] .form-status.is-error {
+  color: #ff9c8c;
+}
+
+.guestbook-wall-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.guestbook-wall-head h2 {
+  margin-bottom: 0;
+  font-size: 1.45rem;
+}
+
+.guestbook-count {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.guestbook-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.guestbook-note {
+  position: relative;
+  padding: 1.15rem 1.25rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold-400);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.guestbook-note:hover {
+  transform: translateX(3px);
+  box-shadow: var(--shadow-md);
+}
+
+.guestbook-note p {
+  margin-bottom: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.guestbook-note footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.guestbook-author {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* 21. About page values, privacy blocks and mission strip. */
+.about-section {
+  padding-block: 2.5rem 3.75rem;
+}
+
+.about-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.about-card {
+  padding: 1.55rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-card h2 {
+  font-size: 1.4rem;
+}
+
+.about-card p {
+  margin-bottom: 0;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.about-card .card-icon {
+  margin-bottom: 0.9rem;
+}
+
+.about-values {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.9rem 0 0;
+}
+
+.about-values li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.about-values li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.2rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-300));
+}
+
+.about-banner {
+  position: relative;
+  overflow: hidden;
+  margin-top: 2rem;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(140deg, var(--green-800), var(--green-600));
+  border-radius: var(--radius-lg);
+  color: #f4efe2;
+  box-shadow: var(--shadow-md);
+}
+
+.about-banner::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 84, 0.35);
+  box-shadow: 0 0 0 28px rgba(212, 175, 84, 0.06), 0 0 0 56px rgba(212, 175, 84, 0.04);
+  pointer-events: none;
+}
+
+.about-banner h2 {
+  position: relative;
+  margin-bottom: 0.45rem;
+  color: #ffffff;
+}
+
+.about-banner p {
+  position: relative;
+  max-width: 60ch;
+  margin-bottom: 0;
+  color: rgba(244, 239, 226, 0.86);
+  line-height: 1.75;
+}
+
+/* 22. Gallery upload panel for browser-only visitor photos. */
+.upload-toggle {
+  flex-shrink: 0;
+}
+
+.upload-panel {
+  margin-bottom: 1.75rem;
+  padding: 1.5rem 1.35rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--gold-300);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.upload-panel h2 {
+  font-size: 1.45rem;
+}
+
+.upload-panel .privacy-note {
+  margin: 0 0 1.1rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--gold-50);
+  border: 1px dashed var(--gold-400);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.upload-form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.upload-preview {
+  display: none;
+  padding: 0.6rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.upload-preview.has-image {
+  display: block;
+}
+
+.upload-preview img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.upload-preview-name {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* 23. Footer with gold ribbon and its inner layout. */
+.site-footer {
+  position: relative;
+  margin-top: 0;
+  padding-block: 3rem 1.5rem;
+  background: linear-gradient(180deg, var(--navy), #08131f);
+  color: #d9e2ec;
+}
+
+/* Thin gold ribbon at the top edge of the footer. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300) 50%, var(--gold-500));
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 2.25rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.footer-brand:hover {
+  text-decoration: none;
+}
+
+.footer-brand .brand-mark {
+  box-shadow: inset 0 0 0 1.5px rgba(212, 175, 84, 0.55);
+}
+
+.footer-about {
+  max-width: 42ch;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(217, 226, 236, 0.75);
+}
+
+.footer-col h3 {
+  margin-bottom: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.footer-links {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: rgba(217, 226, 236, 0.82);
+  transition: color var(--transition), transform var(--transition);
+}
+
+.footer-links a:hover {
+  display: inline-block;
+  color: var(--gold-300);
+  text-decoration: none;
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(217, 226, 236, 0.14);
+  font-size: 0.8rem;
+  color: rgba(217, 226, 236, 0.62);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* Floating back to top button fades in when the visitor scrolls down. */
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(212, 175, 84, 0.5);
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--green-700), var(--green-600));
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+}
+
+.back-to-top svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 24. Responsive breakpoints (mobile first upgrades). */
+@media (min-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-card + .stat-card {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .explore-grid,
+  .members-grid,
+  .gallery-grid,
+  .stories-grid,
+  .events-grid,
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .upload-actions {
+    align-items: center;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .back-to-top {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: 5rem;
+  }
+
+  .hero {
+    padding-block: 5rem 5.5rem;
+  }
+
+  .page-hero {
+    padding-block: 3.75rem 4rem;
+  }
+
+  .page-hero-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .toolbar-grid {
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    align-items: end;
+    gap: 1rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 3.25rem;
+  }
+
+  .featured-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.25rem;
+  }
+
+  .explore-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .members-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .guestbook-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2.25rem;
+  }
+
+  .guestbook-form-card {
+    position: sticky;
+    top: 100px;
+  }
+
+  .about-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-banner {
+    padding: 2.75rem 2.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .tree-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .timeline {
+    padding-left: 2.25rem;
+    gap: 1.75rem;
+  }
+
+  .timeline::before {
+    left: 8px;
+  }
+
+  .timeline-item::before {
+    left: -2.25rem;
+    top: 1.75rem;
+  }
+
+  .timeline-card {
+    padding: 1.75rem 1.75rem;
+  }
+
+  .upload-panel {
+    padding: 1.85rem 1.75rem 1.65rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  /* Switch the header to a single row with the navigation inline. */
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.15rem;
+  }
+
+  .nav-list a {
+    position: relative;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.9rem;
+    border-radius: 10px;
+  }
+
+  .nav-list a.is-active {
+    background: transparent;
+  }
+
+  .nav-list a.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0.7rem;
+    right: 0.7rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold-400), var(--gold-300));
+  }
+
+  .header-inner {
+    gap: 1.5rem;
+  }
+
+  .header-actions {
+    gap: 0.6rem;
+  }
+
+  .upload-form {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .upload-form .field-full,
+  .upload-form .upload-preview,
+  .upload-form .upload-actions,
+  .upload-form .form-hint,
+  .upload-form .form-status {
+    grid-column: 1 / -1;
+  }
+
+  .stories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* 25. Reduced motion and print friendly output. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Lock page scrolling while a modal or lightbox is open. */
+body.modal-open {
+  overflow: hidden;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .back-to-top,
+  .skip-link,
+  .nav-toggle,
+  .theme-toggle,
+  .upload-panel,
+  .upload-toggle,
+  .filter-bar,
+  .lightbox,
+  .modal {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .tree-wrapper {
+    display: block;
+  }
+
+  .generation {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    box-shadow: none;
+    border-color: #999999;
+  }
+
+  .tree-node {
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .tree-node:hover {
+    transform: none;
+  }
+
+  a {
+    color: #000000;
+  }
+}
+
+
+
+/* 26. Compatibility styles for the existing page markup and scripts. */
+
+/* Shared empty state heading. */
+.empty-state strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+/* Members page controls panel. */
+.controls {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  padding: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Member card markup built by js/members.js. */
+.member-photo {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 0.9rem;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--green-500));
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+}
+
+.member-card .member-relation {
+  display: inline-block;
+  width: auto;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.member-generation {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* Family tree markup built by js/tree.js. */
+.tree-wrap {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.tree-gen {
+  padding: 1.5rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.tree-gen-label {
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tree-row {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.tree-hint {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.tree-node-relation {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Tree popup dialog and story reader dialog. */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.85rem 1.5rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  animation: pop-in 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.modal-photo {
+  display: block;
+  width: 108px;
+  height: 108px;
+  margin: 0 auto 0.65rem;
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--green-500));
+  object-fit: cover;
+}
+
+.modal-dialog h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1.75rem;
+}
+
+.modal-dialog .member-relation {
+  display: block;
+  width: auto;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.modal-meta {
+  margin: 0 0 0.85rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.modal-text {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.modal-relations {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.story-dialog {
+  max-width: 720px;
+  padding: 2.25rem 1.6rem 1.75rem;
+  text-align: left;
+}
+
+.story-dialog .story-meta {
+  display: block;
+  margin: 0 0 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+.story-dialog h2 {
+  margin-bottom: 1.25rem;
+  padding-right: 1.75rem;
+  font-size: clamp(1.6rem, 4.2vw, 2.15rem);
+}
+
+.story-body p {
+  font-size: 1.03rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.story-body p:last-child {
+  margin-bottom: 0;
+}
+
+.story-card .story-meta {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Events markup built by js/events.js. */
+.event-card {
+  display: block;
+}
+
+.event-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.event-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.event-tag.is-past {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+
+.event-card.is-past {
+  opacity: 0.86;
+}
+
+.event-date {
+  display: block;
+  width: auto;
+  margin: 0 0 0.15rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--accent);
+}
+
+.event-desc {
+  margin: 0 0 0.35rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.countdown {
+  margin-top: 0.85rem;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+  padding: 0.45rem 0.55rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-ended {
+  margin: 0.6rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Guestbook form and message markup built by js/guestbook.js. */
+.notice {
+  display: block;
+  position: relative;
+  padding-left: 3rem;
+}
+
+.notice::before {
+  position: absolute;
+  top: 0.95rem;
+  left: 1.15rem;
+}
+
+.notice strong {
+  display: block;
+  color: var(--ink);
+}
+
+.form-card {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 1rem;
+  padding: 1.5rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.form-card .btn {
+  justify-self: start;
+}
+
+.form-message {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.form-message.is-success {
+  color: var(--accent);
+}
+
+.form-message.is-error {
+  color: #b23a2a;
+}
+
+[data-theme="dark"] .form-message.is-error {
+  color: #ff9c8c;
+}
+
+.guestbook-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 1.45rem;
+}
+
+.guestbook-heading span {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.guestbook-entry {
+  padding: 1.15rem 1.25rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold-400);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.guestbook-entry:hover {
+  transform: translateX(3px);
+  box-shadow: var(--shadow-md);
+}
+
+.guestbook-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+}
+
+.guestbook-name {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.guestbook-date {
+  color: var(--muted);
+}
+
+.guestbook-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* About page prose cards and values grid. */
+.about-grid {
+  grid-template-columns: 1fr;
+}
+
+.prose-card {
+  padding: 1.65rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.prose-card h2 {
+  font-size: 1.5rem;
+}
+
+.prose-card p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.prose-card p:last-child {
+  margin-bottom: 0;
+}
+
+.side-stack {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.values-wrap {
+  margin-top: 2.25rem;
+  padding: 2rem 1.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.values-wrap > h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.6rem;
+}
+
+.values-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.value-card {
+  padding: 1.35rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.value-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-300);
+  box-shadow: var(--shadow-md);
+}
+
+.value-card h3 {
+  margin-bottom: 0.3rem;
+  font-size: 1.15rem;
+}
+
+.value-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Footer markup: brand block and link lists. */
+.footer-brand {
+  display: block;
+  margin-bottom: 0;
+}
+
+.footer-brand .brand {
+  display: inline-flex;
+  margin-bottom: 0.6rem;
+}
+
+.footer-brand p {
+  max-width: 42ch;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(217, 226, 236, 0.75);
+}
+
+.footer-col ul {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.footer-col ul a {
+  font-size: 0.9rem;
+  color: rgba(217, 226, 236, 0.82);
+  transition: color var(--transition);
+}
+
+.footer-col ul a:hover {
+  color: var(--gold-300);
+  text-decoration: none;
+}
+
+/* Small screen upgrades for the compatibility layouts. */
+@media (min-width: 640px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .controls {
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    align-items: end;
+    gap: 1rem;
+  }
+
+  .tree-wrap {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+}
+
+/* Print rules for the tree markup built by js/tree.js. */
+@media print {
+  .tree-wrap {
+    display: block;
+  }
+
+  .tree-gen {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    box-shadow: none;
+    border-color: #999999;
+  }
+}

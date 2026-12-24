@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Illustration of a family tree">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3f1ea"/>
+      <stop offset="1" stop-color="#f7eed6"/>
+    </linearGradient>
+    <linearGradient id="leafA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8f68"/>
+      <stop offset="1" stop-color="#1b5e45"/>
+    </linearGradient>
+    <linearGradient id="leafB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3aa578"/>
+      <stop offset="1" stop-color="#237454"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="500" height="400" rx="36" fill="url(#bg)"/>
+  <circle cx="418" cy="86" r="44" fill="#d8b34a" opacity=".35"/>
+  <circle cx="86" cy="104" r="24" fill="#d8b34a" opacity=".28"/>
+  <circle cx="450" cy="180" r="10" fill="#c19a2e" opacity=".45"/>
+  <circle cx="70" cy="210" r="7" fill="#c19a2e" opacity=".4"/>
+  <ellipse cx="260" cy="372" rx="190" ry="24" fill="#144a37" opacity=".14"/>
+  <path d="M250 366c0-52 2-92-8-134h38c-10 42-8 82-8 134z" fill="#7a5230"/>
+  <path d="M252 286c-24-10-42-26-56-46" stroke="#7a5230" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M270 268c22-12 40-28 52-50" stroke="#7a5230" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <circle cx="260" cy="160" r="82" fill="url(#leafA)"/>
+  <circle cx="178" cy="200" r="58" fill="url(#leafB)"/>
+  <circle cx="342" cy="200" r="58" fill="url(#leafB)"/>
+  <circle cx="212" cy="106" r="46" fill="url(#leafB)"/>
+  <circle cx="310" cy="108" r="46" fill="url(#leafA)"/>
+  <circle cx="232" cy="168" r="10" fill="#d8b34a"/>
+  <circle cx="306" cy="150" r="8" fill="#d8b34a"/>
+  <circle cx="180" cy="212" r="7" fill="#d8b34a"/>
+  <circle cx="344" cy="216" r="8" fill="#d8b34a"/>
+  <circle cx="270" cy="212" r="6" fill="#f7eed6"/>
+  <rect x="34" y="326" width="108" height="12" rx="6" fill="#1b5e45" opacity=".18"/>
+  <rect x="384" y="326" width="102" height="12" rx="6" fill="#1b5e45" opacity=".18"/>
+  <circle cx="120" cy="360" r="12" fill="#c19a2e" opacity=".5"/>
+  <circle cx="400" cy="360" r="12" fill="#237454" opacity=".5"/>
+</svg>
