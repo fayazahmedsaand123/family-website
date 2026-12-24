@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Heritage Family | Family Heritage</title>
-  <meta name="description" content="Welcome to the Heritage Family website. Explore our family tree, members, photos, stories, events and guestbook.">
+  <title>Gallery | Family Heritage</title>
+  <meta name="description" content="Browse family photos from events, weddings, Eid and trips. Filter by category and view photos in the lightbox.">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -59,129 +59,106 @@
   </header>
 
   <main id="main">
-    <!-- Hero: family name, welcome message and main buttons -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow" id="heroTagline">Rooted in love, growing through generations</p>
-          <h1 id="heroTitle">The Heritage <span class="text-gold">Family</span></h1>
-          <p class="hero-text" id="heroWelcome">
-            Welcome to our family home on the web. This is a place to celebrate our roots,
-            remember our stories and stay close across the miles.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="tree.html">Explore Family Tree</a>
-            <a class="btn btn-outline" href="members.html">Meet the Members</a>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <img src="assets/images/hero.svg" alt="Illustration of a family tree" width="520" height="420">
-          <span class="hero-badge" id="sinceBadge">Since 1951</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Counters: family members, generations and years of history -->
-    <section class="section stats-section" aria-labelledby="statsTitle">
+    <!-- Page banner: title and short introduction -->
+    <section class="page-hero">
       <div class="container">
-        <h2 class="sr-only" id="statsTitle">Our family in numbers</h2>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-number" data-stat="members">14</span>
-            <span class="stat-label">Family Members</span>
+        <div class="page-hero-row">
+          <div>
+            <p class="eyebrow">Our Memories</p>
+            <h1>Photo Gallery</h1>
+            <p>Moments from our events, weddings, Eid celebrations and family trips. Choose a category, then select any photo to open the viewer.</p>
           </div>
-          <div class="stat-card">
-            <span class="stat-number" data-stat="generations">3</span>
-            <span class="stat-label">Generations</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number" data-stat="years">75</span>
-            <span class="stat-label">Years of History</span>
-          </div>
+          <button class="btn btn-primary upload-toggle" id="toggleUpload" type="button" aria-expanded="false" aria-controls="uploadPanel">Add Your Photo</button>
         </div>
       </div>
     </section>
 
-    <!-- Featured memory: one highlighted story with a photo -->
-    <section class="section featured-section" aria-labelledby="memoryTitle">
-      <div class="container featured-grid">
-        <figure class="featured-media">
-          <img id="memoryImage" src="assets/images/memory.svg" alt="The First Family Reunion" width="560" height="400">
-          <figcaption class="memory-year" id="memoryYear">1998</figcaption>
-        </figure>
-        <div class="featured-copy">
-          <p class="eyebrow">Featured Memory</p>
-          <h2 id="memoryTitle">The First Family Reunion</h2>
-          <p id="memoryText">
-            One summer afternoon, every branch of the family gathered under the old tree in the garden.
-            There was food, laughter and stories that carried on until the stars came out.
-          </p>
-          <a class="btn btn-primary" href="stories.html">Read Family Stories</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Explore: quick links to every page on the website -->
-    <section class="section" aria-labelledby="exploreTitle">
+    <!-- Gallery: category filters, photo grid and photo count -->
+    <section class="section" aria-label="Family photo gallery">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Explore</p>
-          <h2 id="exploreTitle">Find your way around</h2>
-          <p>Every part of our family story is one click away.</p>
+        <!-- Upload panel: visitors can add a photo saved only in this browser -->
+        <div class="upload-panel" id="uploadPanel" hidden>
+          <p class="eyebrow">Share a Memory</p>
+          <h2>Add a photo to this browser</h2>
+          <p class="privacy-note">Your photo stays on this device only. It is stored in this browser and is never uploaded to a server or shared with anyone. You can remove it at any time from the photo viewer.</p>
+          <form class="upload-form" id="uploadForm" novalidate>
+            <div class="field field-full">
+              <label for="uploadFile">Choose a photo (JPG, PNG, WEBP or GIF, up to 8 MB)</label>
+              <input id="uploadFile" name="uploadFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+            </div>
+            <div class="field">
+              <label for="uploadTitle">Photo title</label>
+              <input id="uploadTitle" name="uploadTitle" type="text" maxlength="60" placeholder="For example: Eid lunch at home" required>
+            </div>
+            <div class="field">
+              <label for="uploadCategory">Category</label>
+              <select id="uploadCategory" name="uploadCategory">
+                <option value="Events">Events</option>
+                <option value="Weddings">Weddings</option>
+                <option value="Eid">Eid</option>
+                <option value="Trips">Trips</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="uploadCaption">Short caption</label>
+              <textarea id="uploadCaption" name="uploadCaption" maxlength="160" placeholder="Write a line about this memory" required></textarea>
+            </div>
+            <div class="upload-preview" id="uploadPreview">
+              <img id="uploadPreviewImage" src="assets/images/gallery-1.svg" alt="Photo preview">
+              <p class="upload-preview-name" id="uploadPreviewName"></p>
+            </div>
+            <p class="form-hint">Photos are resized to a smaller size and saved in this browser. Up to 12 of your own photos can be stored.</p>
+            <div class="upload-actions">
+              <button class="btn btn-primary" type="submit">Save Photo</button>
+              <button class="btn btn-outline" id="cancelUpload" type="button">Cancel</button>
+            </div>
+            <p class="form-status" id="uploadStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <div class="explore-grid">
-          <a class="explore-card" href="tree.html">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 15c0-3.5 2.5-5 5.5-5"/><path d="M12 13c0-3-2.5-4.5-5-4.5"/><circle cx="12" cy="5.5" r="2.5"/><circle cx="18.5" cy="8" r="2"/><circle cx="5.5" cy="7" r="2"/></svg></span>
-            <h3>Family Tree</h3>
-            <p>See how three generations connect and click any person to learn more.</p>
-            <span class="card-link">Open tree &rarr;</span>
-          </a>
-          <a class="explore-card" href="members.html">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.3c2.6.5 5 2.8 5 5.7"/></svg></span>
-            <h3>Members</h3>
-            <p>Browse the family card grid with search, filters and sorting.</p>
-            <span class="card-link">Meet members &rarr;</span>
-          </a>
-          <a class="explore-card" href="gallery.html">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5-9 9"/></svg></span>
-            <h3>Gallery</h3>
-            <p>Photos from events, weddings, Eid and trips in a filterable grid.</p>
-            <span class="card-link">View gallery &rarr;</span>
-          </a>
-          <a class="explore-card" href="timeline.html">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <h3>Timeline</h3>
-            <p>Follow the important moments of our family history by year.</p>
-            <span class="card-link">See timeline &rarr;</span>
-          </a>
-          <a class="explore-card" href="stories.html">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg></span>
-            <h3>Stories</h3>
-            <p>Read family memories and tales, each one in its own full view.</p>
-            <span class="card-link">Read stories &rarr;</span>
-          </a>
-          <a class="explore-card" href="events.html">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
-            <h3>Events</h3>
-            <p>Check upcoming family events and watch the live countdown.</p>
-            <span class="card-link">See events &rarr;</span>
-          </a>
-          <a class="explore-card" href="guestbook.html">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.8L3 21l1.9-4.6a8.4 8.4 0 1 1 16.1-4.9z"/></svg></span>
-            <h3>Guestbook</h3>
-            <p>Leave a kind note for the family. Messages stay in your own browser.</p>
-            <span class="card-link">Sign guestbook &rarr;</span>
-          </a>
-          <a class="explore-card" href="about.html">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg></span>
-            <h3>About</h3>
-            <p>Our family's story, values and a note about this website.</p>
-            <span class="card-link">Read about us &rarr;</span>
-          </a>
+
+        <div class="filter-bar" id="galleryFilters" role="group" aria-label="Filter photos by category">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos</button>
+          <button class="filter-btn" type="button" data-filter="Events" aria-pressed="false">Events</button>
+          <button class="filter-btn" type="button" data-filter="Weddings" aria-pressed="false">Weddings</button>
+          <button class="filter-btn" type="button" data-filter="Eid" aria-pressed="false">Eid</button>
+          <button class="filter-btn" type="button" data-filter="Trips" aria-pressed="false">Trips</button>
         </div>
+
+        <p class="results-count" id="galleryCount" aria-live="polite">Showing all photos</p>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <div class="empty-state" id="galleryEmpty" hidden>
+          <strong>No photos in this category</strong>
+          Try another category to see more family memories.
+        </div>
+
+        <noscript>
+          <p>Please turn on JavaScript in your browser to see the photo gallery.</p>
+        </noscript>
       </div>
     </section>
   </main>
+
+  <!-- Lightbox: full-screen photo viewer with previous, next and close buttons -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-inner">
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" id="lightboxImage" src="assets/images/gallery-1.svg" alt="" width="600" height="450">
+      </figure>
+      <figcaption class="lightbox-caption">
+        <h3 id="lightboxTitle">Photo title</h3>
+        <p id="lightboxText">Photo description</p>
+        <span class="lightbox-meta" id="lightboxCounter" aria-live="polite">1 of 12</span>
+      </figcaption>
+      <div class="lightbox-controls">
+        <button class="lightbox-btn lightbox-prev" type="button" id="lightboxPrev" aria-label="Previous photo">Previous</button>
+        <button class="lightbox-btn" type="button" data-lightbox-close>Close</button>
+        <button class="lightbox-btn lightbox-next" type="button" id="lightboxNext" aria-label="Next photo">Next</button>
+        <button class="lightbox-btn is-danger" type="button" id="lightboxRemove" hidden>Remove my photo</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -226,5 +203,6 @@
 
   <script src="data/family-data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
 </body>
 </html>
