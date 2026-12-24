@@ -51,7 +51,7 @@ Edit the text values between the quotes, save the file and refresh the page. Do 
 3. Update the `title`, `category` and `caption` for that photo.
 4. Keep image file names simple, using lowercase letters and hyphens.
 
-The site currently includes placeholder SVG images (`favicon.svg`, `hero.svg`, `memory.svg`, `avatar.svg`, `gallery-1.svg` to `gallery-12.svg`). Replace them with real family photos whenever you are ready, or keep using clearly marked image files. Never upload real private documents or sensitive personal details.
+The gallery no longer shows placeholder cards; only real photos or visitor uploads saved in the current browser are displayed. Placeholder SVG files (`favicon.svg`, `hero.svg`, `memory.svg`, `avatar.svg`) may still be used for icons/layout in legacy pages. Replace any placeholder with real family photos whenever you are ready. Never upload real private documents or sensitive personal details.
 
 ## Browser Storage Notes
 

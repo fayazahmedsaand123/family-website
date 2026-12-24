@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="galleryDocTitle">Gallery | Family Heritage</title>
-  <meta name="description" content="Browse family photos from events, weddings, Eid and trips. Filter by category and view photos in the lightbox.">
+  <meta name="description" content="Browse real family photos and share a memory from this browser.">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -93,7 +93,7 @@
               <textarea id="uploadCaption" name="uploadCaption" maxlength="160" placeholder="Write a description of this memory" data-i18n-placeholder="uploadDescriptionPlaceholder" required></textarea>
             </div>
             <div class="upload-preview" id="uploadPreview">
-              <img id="uploadPreviewImage" src="assets/images/gallery-1.svg" alt="Photo preview" data-i18n-alt="uploadPreviewAlt">
+              <img id="uploadPreviewImage" alt="Photo preview" data-i18n-alt="uploadPreviewAlt">
               <p class="upload-preview-name" id="uploadPreviewName"></p>
             </div>
             <p class="form-hint" data-i18n="uploadHint">Photos are resized to a smaller size and saved in this browser. Up to 12 of your own photos can be stored.</p>
@@ -125,7 +125,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
     <div class="lightbox-inner">
       <figure class="lightbox-figure">
-        <img class="lightbox-image" id="lightboxImage" src="assets/images/gallery-1.svg" alt="" width="600" height="450">
+        <img class="lightbox-image" id="lightboxImage" alt="" width="600" height="450">
       </figure>
       <figcaption class="lightbox-caption">
         <h3 id="lightboxTitle" data-i18n="lightboxName">Photo name</h3>

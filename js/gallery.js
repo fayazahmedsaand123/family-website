@@ -310,7 +310,7 @@
       preview.classList.remove("has-image");
     }
     if (previewImage) {
-      previewImage.src = "assets/images/gallery-1.svg";
+      previewImage.removeAttribute("src");
     }
     if (previewName) {
       previewName.textContent = "";
