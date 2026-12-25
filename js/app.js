@@ -1,4 +1,4 @@
-const page = document.body.dataset.page;
+﻿const page = document.body.dataset.page;
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const money = n => `${esc(db.settings.currency)} ${Number(n).toLocaleString()}`;
@@ -59,7 +59,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 const views = {
   index: () => `<section class="hero"><div><h1>Your family, close and organised</h1><p>Welcome to ${esc(db.settings.family)}. Plans, chores, memories and budgets live in one warm place.</p><a class="btn" href="dashboard.html">Open Dashboard</a></div>${picture(PHOTOS[0], 'Happy family together')}</section>
     <section class="grid">${[['members', 'Members', 'Profiles and birthdays'], ['calendar', 'Calendar', 'Never miss a gathering'], ['tasks', 'Tasks and shopping', 'Share the work'], ['expenses', 'Budget', 'See where money goes']].map(([u, t, d]) => `<a class="card" href="${u}.html"><h3>${t}</h3><span class="muted">${d}</span></a>`).join('')}</section>
-    ${withUpload(section('Family photos', 'photos', [...db.photos].reverse().slice(0, 3)))}${section('Our family', 'members', db.members)}${section('Upcoming events', 'events', upcoming().slice(0, 3))}${section('Announcements', 'announcements', db.announcements, 'Add announcement')}`,
+    ${withUpload(section('Family photos', 'photos', [...db.photos].reverse().slice(0, 3)))}${section('Upcoming events', 'events', upcoming().slice(0, 3))}${section('Announcements', 'announcements', db.announcements, 'Add announcement')}`,
   dashboard: () => `<h1>${esc(db.settings.family)}</h1><div class="grid">${[['Members', db.members.length], ['Upcoming events', upcoming().length], ['Pending tasks', db.tasks.filter(t => !t.done).length], ['Spent this month', money(spent())]].map(([l, v]) => `<div class="card stat">${l}<b>${v}</b></div>`).join('')}</div>
     <section class="row" style="justify-content:flex-start">${addBtn('members', 'Add member')}${addBtn('events', 'Add event')}${addBtn('tasks', 'Add task')}${addBtn('expenses', 'Add expense')}</section>
     <section class="card"><h2>Recent activity</h2><ul>${db.activity.map(a => `<li>${esc(a)}</li>`).join('')}</ul></section>${section('Next events', 'events', upcoming().slice(0, 3))}${section('Important notes', 'notes', db.notes, 'Add note')}`,
