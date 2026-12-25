@@ -47,10 +47,19 @@ function calendar() {
   return `<div class="card"><div class="row"><button class="btn alt" data-month="-1">Previous</button><h2>${month.toLocaleString('en', { month: 'long', year: 'numeric' })}</h2><button class="btn alt" data-month="1">Next</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">${cells}</div></div>`;
 }
 
+// Upload card shown first in the photo grid.
+const uploadTile = `<button class="upload-card" data-add="photos"><span aria-hidden="true">+</span><b>+ Add photo</b></button>`;
+const withUpload = html => html.replace('<div class="grid">', '<div class="grid">' + uploadTile);
+document.head.insertAdjacentHTML('beforeend', `<style>
+.upload-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:300px;cursor:pointer;font:inherit;font-size:1.15rem;color:var(--brand);border:2px dashed var(--brand);border-radius:18px;background:linear-gradient(160deg,var(--card),var(--bg));transition:transform .2s,box-shadow .2s}
+.upload-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0002}
+.upload-card span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;line-height:1;background:var(--brand);color:var(--on)}
+</style>`);
+
 const views = {
   index: () => `<section class="hero"><div><h1>Your family, close and organised</h1><p>Welcome to ${esc(db.settings.family)}. Plans, chores, memories and budgets live in one warm place.</p><a class="btn" href="dashboard.html">Open Dashboard</a></div>${picture(PHOTOS[0], 'Happy family together')}</section>
     <section class="grid">${[['members', 'Members', 'Profiles and birthdays'], ['calendar', 'Calendar', 'Never miss a gathering'], ['tasks', 'Tasks and shopping', 'Share the work'], ['expenses', 'Budget', 'See where money goes']].map(([u, t, d]) => `<a class="card" href="${u}.html"><h3>${t}</h3><span class="muted">${d}</span></a>`).join('')}</section>
-    ${section('Family photos', 'photos', db.photos.slice(0, 4))}${section('Our family', 'members', db.members)}${section('Upcoming events', 'events', upcoming().slice(0, 3))}${section('Announcements', 'announcements', db.announcements, 'Add announcement')}`,
+    ${withUpload(section('Family photos', 'photos', [...db.photos].reverse().slice(0, 3)))}${section('Our family', 'members', db.members)}${section('Upcoming events', 'events', upcoming().slice(0, 3))}${section('Announcements', 'announcements', db.announcements, 'Add announcement')}`,
   dashboard: () => `<h1>${esc(db.settings.family)}</h1><div class="grid">${[['Members', db.members.length], ['Upcoming events', upcoming().length], ['Pending tasks', db.tasks.filter(t => !t.done).length], ['Spent this month', money(spent())]].map(([l, v]) => `<div class="card stat">${l}<b>${v}</b></div>`).join('')}</div>
     <section class="row" style="justify-content:flex-start">${addBtn('members', 'Add member')}${addBtn('events', 'Add event')}${addBtn('tasks', 'Add task')}${addBtn('expenses', 'Add expense')}</section>
     <section class="card"><h2>Recent activity</h2><ul>${db.activity.map(a => `<li>${esc(a)}</li>`).join('')}</ul></section>${section('Next events', 'events', upcoming().slice(0, 3))}${section('Important notes', 'notes', db.notes, 'Add note')}`,
@@ -58,7 +67,7 @@ const views = {
   calendar: () => `<h1>Family calendar</h1>${calendar()}${section('All events', 'events', [...db.events].sort((a, b) => a.date.localeCompare(b.date)), 'Add event')}`,
   tasks: () => `<h1>Tasks and shopping</h1>${section('Shared tasks', 'tasks', db.tasks, 'Add task')}${section('Shopping list', 'shopping', db.shopping, 'Add item')}`,
   expenses: () => { const left = db.settings.budget - spent(); return `<h1>Budget and expenses</h1><div class="card"><p>${money(spent())} of ${money(db.settings.budget)} used this month. ${left < 0 ? 'Over budget by' : 'Remaining:'} <b>${money(Math.abs(left))}</b></p><progress style="width:100%" max="${Number(db.settings.budget)}" value="${spent()}" aria-label="Budget used"></progress></div>${section('Expenses', 'expenses', db.expenses, 'Add expense')}`; },
-  gallery: () => `<h1>Photo albums</h1>${[...new Set(db.photos.map(p => p.album))].map(a => section(esc(a), 'photos', db.photos.filter(p => p.album === a), '+ Add photo')).join('') || section('Album', 'photos', [], '+ Add photo')}`,
+  gallery: () => `<h1>Photo albums</h1>${withUpload([...new Set(db.photos.map(p => p.album))].map(a => section(esc(a), 'photos', db.photos.filter(p => p.album === a), '+ Add photo')).join('') || section('Album', 'photos', [], '+ Add photo'))}`,
   settings: () => `<h1>Family settings</h1><form class="card" id="settings"><label>Family name<input name="family" required maxlength="50" value="${esc(db.settings.family)}"></label><label>Currency<input name="currency" required maxlength="5" value="${esc(db.settings.currency)}"></label><label>Monthly budget<input name="budget" type="number" min="1" required value="${Number(db.settings.budget)}"></label><button class="btn">Save settings</button> <button type="button" class="btn alt" data-reset>Reset demo data</button></form><p class="muted">Data is stored only in this browser.</p>`
 };
 
