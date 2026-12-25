@@ -173,7 +173,12 @@ window.FAMILY_DATA = {
   /* Photo gallery items. Categories: Events, Weddings, Eid, Trips. */
   /* Gallery photos. Only real family photos are shown here; add items with
      title, titleSd, image, caption and captionSd when real photos are ready. */
-  gallery: [],
+  gallery: [
+    { id: "g1", title: "Family", titleSd: "خاندان", image: "assets/images/gallery/wedding-at-night.jpg", caption: "This is a wedding at night", captionSd: "هي رات جو هڪ شادي آهي" },
+    { id: "g2", title: "Family", titleSd: "خاندان", image: "assets/images/gallery/large-family-1.jpg", caption: "Large family", captionSd: "وڏو خاندان" },
+    { id: "g3", title: "Family", titleSd: "خاندان", image: "assets/images/gallery/large-family-2.jpg", caption: "large family", captionSd: "وڏو خاندان" },
+    { id: "g4", title: "Family", titleSd: "خاندان", image: "assets/images/gallery/family-group-night.jpg", caption: "A large family group gathered together at night", captionSd: "رات جو گڏ ٿيل وڏو خانداني گروهه" }
+  ],
 
   /* Important family events shown on the timeline page. */
   timeline: [
