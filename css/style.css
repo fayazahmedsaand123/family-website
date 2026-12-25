@@ -1845,6 +1845,25 @@ button {
   color: #ffd9d0;
 }
 
+.lightbox-arrow {
+  width: 44px;
+  padding: 0;
+}
+
+.lightbox-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir="rtl"] .lightbox-arrow svg {
+  transform: scaleX(-1);
+}
+
 .lightbox-btn.is-danger:hover {
   background: rgba(196, 72, 48, 0.4);
   border-color: #f0a090;
