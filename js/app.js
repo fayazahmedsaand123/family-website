@@ -174,3 +174,51 @@ main.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagNam
 const focusable = () => main.querySelectorAll('img').forEach(i => { i.tabIndex = 0; });
 new MutationObserver(focusable).observe(main, { childList: true, subtree: true });
 focusable();
+
+// Homepage: large photo slider, centred introduction and two feature photos.
+if (page === 'index') {
+  let sd = false;
+  try { sd = localStorage.getItem('fh-lang') === 'sd'; } catch (e) {}
+  document.head.insertAdjacentHTML('beforeend', `<style>
+:root[data-theme="light"]{--brand:#25325c;--bg:#fff;--line:#e6e8ee;--gold:#25325c}
+body[data-page="index"] main{width:100%}
+.wrap,.intro{width:min(1120px,92%);margin:40px auto}
+.slider{position:relative;background:#eee;padding:20px 20px 46px}
+:root[data-theme="dark"] .slider{background:#0d121d}
+.slider .slide{width:100%;aspect-ratio:2/1;object-position:center 65%}
+.slide[hidden]{display:none}
+.arrow{position:absolute;top:calc(50% - 34px);width:44px;height:44px;border:0;border-radius:50%;background:#0008;color:#fff;font-size:1.6rem;cursor:pointer}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.dots button{width:13px;height:13px;padding:0;border:0;border-radius:50%;background:#777;cursor:pointer}
+.dots button[aria-current="true"]{background:var(--brand)}
+.intro{text-align:center}.intro h1{color:var(--brand)}.intro p{font-size:1.15rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px}
+.pair img{width:100%;aspect-ratio:3/2}
+</style>`);
+  const rest = views.index;
+  views.index = () => {
+    const old = document.createElement('div');
+    old.innerHTML = rest();
+    old.querySelector('.hero').remove();
+    const slides = FIXED.map((p, i) => `<img class="slide" src="${p.url}" alt="${p.title}" ${i ? 'hidden' : ''}>`).join('');
+    const dots = FIXED.map((p, i) => `<button data-slide="${i}" aria-label="Photo ${i + 1}" aria-current="${!i}"></button>`).join('');
+    return `<div class="slider">${slides}<button class="arrow" data-step="-1" aria-label="Previous photo" style="left:36px">‹</button><button class="arrow" data-step="1" aria-label="Next photo" style="right:36px">›</button><div class="dots">${dots}</div></div>
+      <div class="intro"><h1>${sd ? 'منهنجو خاندان' : 'My Family'}</h1><p>${sd ? 'اسان جون يادون، خوشيون ۽ گڏ گذاريل وقت.' : 'Our memories, our celebrations and our time together.'}</p></div>
+      <div class="wrap pair">${picture(FIXED[0].url, FIXED[0].title)}${picture(FIXED[3].url, FIXED[3].title)}</div>
+      <div class="wrap">${old.innerHTML}</div>`;
+  };
+  render();
+
+  let current = 0;
+  const show = n => {
+    const slides = document.querySelectorAll('.slide');
+    current = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => { s.hidden = i !== current; });
+    document.querySelectorAll('[data-slide]').forEach((d, i) => d.setAttribute('aria-current', i === current));
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-step],[data-slide]');
+    if (!b) return;
+    show(b.dataset.step ? current + Number(b.dataset.step) : Number(b.dataset.slide));
+  });
+}
