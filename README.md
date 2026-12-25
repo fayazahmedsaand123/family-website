@@ -1,36 +1,57 @@
 # FamilyHub
-A responsive family management website built with HTML5, CSS3 and vanilla JavaScript.
+
+A responsive family website built with HTML5, CSS3 and vanilla JavaScript.
+
+**Live website:** https://fayazahmedsaand123.github.io/family-website/
 
 ## Features
-Dashboard, member profiles, calendar, shared tasks, shopping list, budget, photo albums, notes, announcements, settings, and light/dark themes.
+- Homepage with a photo slider and family photo gallery
+- Full-size photo view
+- English and Sindhi language switch
+- Light and dark themes
+- Photo upload from your device
+- Dashboard, member profiles, calendar, tasks, shopping list, budget, notes and announcements
+- Responsive design for mobile, tablet and desktop
 
 ## Folder structure
-    familyhub/
-    ├── *.html (8 pages)
-    ├── css/ (style.css, themes.css)
-    ├── js/ (app.js, theme.js, storage.js)
-    ├── assets/ (images, icons)
+    family-website/
+    ├── index.html
+    ├── dashboard.html
+    ├── members.html
+    ├── calendar.html
+    ├── tasks.html
+    ├── expenses.html
+    ├── gallery.html
+    ├── settings.html
+    ├── css/
+    │   ├── style.css
+    │   └── themes.css
+    ├── js/
+    │   ├── app.js
+    │   ├── lang.js
+    │   ├── storage.js
+    │   └── theme.js
+    ├── assets/
+    │   ├── icons/
+    │   └── images/
     ├── README.md
     └── .gitignore
 
 ## Run locally
-Open `index.html` in a browser, or use the VS Code Live Server extension. Photos and fonts need internet.
+    git clone https://github.com/fayazahmedsaand123/family-website.git
+    cd family-website
 
-## Git and GitHub
-Create an empty repository named `familyhub` on GitHub, then run:
+Then open `index.html` in a browser.
 
-    git init
+## Publish changes
     git add .
-    git commit -m "Add FamilyHub website"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_USERNAME/familyhub.git
-    git push -u origin main
+    git commit -m "Describe your change"
+    git push origin main
 
-## GitHub Pages
-Repository Settings > Pages > Deploy from a branch > `main` and `/ (root)` > Save.
+GitHub Pages publishes from the `main` branch. Updates can take a few minutes.
 
 ## Limitations
-localStorage is for a single-browser demo only. Shared accounts and syncing between devices need a backend (for example Laravel with MySQL) with authentication. Do not store sensitive data here.
+Uploaded photos and edited entries are saved in one browser only (localStorage). Sharing them between devices needs a backend with user accounts. Do not store sensitive data here.
 
-## Photos
-Demo photos load from Unsplash. Replace them with your own or licensed images.
+## Author
+Fayaz Ahmed Saand, Full Stack Web Developer, Hyderabad, Pakistan
