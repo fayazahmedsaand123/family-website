@@ -1,4 +1,4 @@
-const $ = id => document.getElementById(id);
+﻿const $ = id => document.getElementById(id);
 const say = text => { $('msg').textContent = text; };
 if (!SUPABASE_URL.startsWith('https://')) {
   say('Setup needed: add your Supabase URL and key in js/config.js.');
@@ -34,7 +34,7 @@ $('logout').onclick = () => db.auth.signOut();
 
 async function load() {
   const mine = ++turn;
-  const { data, error } = await db.from('posts').select('*, profiles(name), likes(user_id)').order('created_at', { ascending: false });
+  const { data, error } = await db.from('posts').select('*, profiles!posts_user_id_fkey(name), likes(user_id)').order('created_at', { ascending: false });
   if (error) return say(error.message);
   const links = data.length ? (await db.storage.from('photos').createSignedUrls(data.map(p => p.path), 3600)).data || [] : [];
   if (mine !== turn || !user) return;
