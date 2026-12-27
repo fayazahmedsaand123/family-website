@@ -40,3 +40,5 @@ dialog.viewer{width:96vw;max-width:96vw;max-height:96vh;padding:12px;text-align:
 .skip:focus{left:auto;top:8px}
 
 .grid .card img{height:auto}
+
+body[data-page="index"] section.grid:has(a.card){display:none}
