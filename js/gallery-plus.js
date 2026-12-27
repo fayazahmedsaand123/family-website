@@ -1,5 +1,9 @@
 // Newest uploads first, shown as large gallery cards.
 (() => {
+  const added = ['Wedding stage with elders', 'Flowers and celebration', 'With the children', 'Wedding greetings', 'Wedding portrait']
+    .map((title, i) => ({ id: 'f' + (i + 4), title, album: 'Wedding', url: `assets/images/family/photo-${i + 5}.jpg` }));
+  FIXED.push(...added);
+  db.photos = [...added, ...db.photos];
   const newestFirst = view => () => {
     const all = db.photos;
     db.photos = [...all.filter(p => !p.id.startsWith('f')).reverse(), ...all.filter(p => p.id.startsWith('f'))];
