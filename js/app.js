@@ -1,4 +1,4 @@
-const page = document.body.dataset.page;
+﻿const page = document.body.dataset.page;
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const money = n => `${esc(db.settings.currency)} ${Number(n).toLocaleString()}`;
@@ -82,7 +82,7 @@ const views = {
 
 const render = () => { $('#main').innerHTML = views[page](); };
 
-const nav = [['index', 'Home'], ['dashboard', 'Dashboard'], ['members', 'Members'], ['calendar', 'Calendar'], ['tasks', 'Tasks'], ['expenses', 'Expenses'], ['gallery', 'Gallery'], ['settings', 'Settings']];
+const nav = [['index', 'Home'], ['dashboard', 'Dashboard'], ['members', 'Members'], ['calendar', 'Calendar'], ['tasks', 'Tasks'], ['expenses', 'Expenses'], ['gallery', 'Gallery'], ['settings', 'Settings'], ['family', 'Family Wall']];
 const links = nav.map(([u, t]) => `<a href="${u}.html" ${u === page ? 'aria-current="page"' : ''}>${t}</a>`).join('');
 $('#header').innerHTML = `<div class="nav"><a class="logo" href="index.html"><img src="assets/icons/logo.svg" width="36" height="36" alt="">FamilyHub</a><button class="btn alt" id="menu" aria-expanded="false">Menu</button><nav class="links" aria-label="Main">${links}</nav><button class="btn alt" id="theme">Switch theme</button></div>`;
 $('#footer').innerHTML = `<div class="foot"><b>FamilyHub</b>${links}</div>`;
