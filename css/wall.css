@@ -16,3 +16,5 @@ input:focus,textarea:focus{outline:3px solid #25325c33;border-color:#25325c}
 .card div button{background:#eef0f7;border-radius:99px;padding:7px 14px;font-size:.9rem}
 .card div button:hover{background:#25325c;color:#fff}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+.card img{height:auto;aspect-ratio:auto}
