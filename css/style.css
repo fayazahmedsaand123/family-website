@@ -59,3 +59,7 @@ body .circles .ring img{width:100%;max-width:100%;height:auto;aspect-ratio:auto;
 body .circles .ring figure{width:100%;max-width:260px;margin:0 auto;position:relative}
 body .circles .ring figure::before{content:"";position:absolute;top:0;left:0;width:100%;aspect-ratio:1;border-radius:50%;background:#10172b}
 body .circles .ring figure img{position:relative;display:block;width:70%;height:auto;aspect-ratio:1;margin:15% auto;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+
+body .circles .ring figure::before{background:linear-gradient(145deg,#ffffff,#e4e7ee);border:6px solid #ffffff;box-sizing:border-box;box-shadow:0 0 0 2px #cfd3dc,0 14px 30px #10172b24}
+body .circles .ring figure img{border-radius:8px;box-shadow:0 4px 12px #10172b26}
+body .circles .ring figcaption{margin-top:16px}
