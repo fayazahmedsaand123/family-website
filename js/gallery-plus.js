@@ -2,8 +2,11 @@
 (() => {
   const added = ['Wedding stage with elders', 'Flowers and celebration', 'With the children', 'Wedding greetings', 'Wedding portrait']
     .map((title, i) => ({ id: 'f' + (i + 4), title, album: 'Wedding', url: `assets/images/family/photo-${i + 5}.jpg` }));
-  FIXED.push(...added);
-  db.photos = [...added, ...db.photos];
+  const titles = ['Seated together', 'The groom', 'Groom portrait', 'Father and baby', 'Little one', 'Happy moment', 'With the groom', 'Wedding guests', 'Group with the groom', 'Sharing a smile'];
+  const latest = titles.map((title, i) => ({ id: 'f' + (i + 9), title, album: 'Wedding', url: `assets/images/family/photo-${i + 10}.jpg` }));
+  const all = [...latest, ...added];
+  FIXED.push(...added, ...latest);
+  db.photos = [...all, ...db.photos.filter(p => !all.some(a => a.id === p.id))];
   const newestFirst = view => () => {
     const all = db.photos;
     db.photos = [...all.filter(p => !p.id.startsWith('f')).reverse(), ...all.filter(p => p.id.startsWith('f'))];
@@ -26,6 +29,13 @@ ${g} .upload-card{min-height:0;aspect-ratio:4/3;border-radius:16px}
 @media(min-width:900px){body[data-page="index"] main .grid:has(.upload-card){grid-template-columns:repeat(4,1fr)}
 body[data-page="index"] .grid .upload-card+.card{grid-column:span 2;grid-row:span 2}}
 @media(prefers-reduced-motion:reduce){${g} .card{transition:none}}
+</style>`);
+  document.head.insertAdjacentHTML('beforeend', `<style>
+.slider{padding-bottom:20px}
+.slider .dots{position:static;flex-wrap:wrap;gap:6px;margin-top:12px;counter-reset:n}
+.slider .dots button{counter-increment:n;width:28px;height:28px;font-size:.8rem;color:#fff}
+.slider .dots button::before{content:counter(n)}
+.slider .arrow{top:calc(50% - 50px)}
 </style>`);
   render();
 })();
