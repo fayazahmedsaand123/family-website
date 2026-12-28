@@ -1,4 +1,4 @@
-*{box-sizing:border-box}
+﻿*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;transition:background .3s,color .3s}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .6rem}
 h1{font-size:clamp(2rem,5vw,3.6rem)}
@@ -56,6 +56,6 @@ body .circles .ring{align-items:start}
 body .circles .ring img{width:100%;max-width:100%;height:auto;aspect-ratio:auto;border-radius:10px;object-fit:contain;border:0}
 @media(max-width:700px){body .circles .ring{grid-template-columns:1fr 1fr}}
 
-body .circles .ring figure{width:100%%;max-width:260px;margin:0 auto;position:relative}
-body .circles .ring figure::before{content:"";position:absolute;top:0;left:0;width:100%%;aspect-ratio:1;border-radius:50%%;background:#10172b}
-body .circles .ring figure img{position:relative;display:block;width:70%%;height:auto;aspect-ratio:1;margin:15%% auto;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+body .circles .ring figure{width:100%;max-width:260px;margin:0 auto;position:relative}
+body .circles .ring figure::before{content:"";position:absolute;top:0;left:0;width:100%;aspect-ratio:1;border-radius:50%;background:#10172b}
+body .circles .ring figure img{position:relative;display:block;width:70%;height:auto;aspect-ratio:1;margin:15% auto;border:0;border-radius:0;box-shadow:none;object-fit:contain}
